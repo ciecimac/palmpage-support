@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fffefa;
+  --ink: #20201f;
+  --secondary: #585955;
+  --rule: #deded8;
+  --accent: #a7370b;
+  --tint: #fff1e5;
+  --orange: #f47132;
+}
+* { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-block-start: 2rem;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1.0625rem/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .23em;
+}
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--orange); outline-offset: .28rem; }
+header, main, footer {
+  width: min(66rem, 100% - 3rem);
+  margin-inline: auto;
+}
+header, header nav, footer, .brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header, footer {
+  gap: .65rem 1.5rem;
+  justify-content: space-between;
+}
+header { padding-block: 1.1rem; border-bottom: 1px solid var(--rule); }
+header nav { gap: .5rem 1.45rem; }
+header a, aside a { text-decoration: none; }
+header a:hover, aside a:hover { text-decoration: underline; }
+header nav a, aside { font-size: .96rem; }
+header nav a:not([aria-current]), aside a { color: var(--secondary); }
+header [aria-current] { font-weight: 650; }
+.brand { color: var(--ink); gap: .7rem; font-size: 1.28rem; font-weight: 720; }
+.brand::before {
+  content: "";
+  display: inline-block;
+  width: 1.55rem;
+  height: 1.06rem;
+  border: 3px solid var(--orange);
+  border-radius: .22rem;
+}
+main {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: clamp(2rem, 7vw, 6rem);
+  padding-block: clamp(2rem, 6vw, 4.25rem) 4rem;
+}
+aside nav { position: sticky; top: 2rem; }
+aside strong { display: block; margin-bottom: .55rem; }
+aside a { display: block; padding-block: .28rem; }
+article { max-width: 44rem; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3, dt { font-weight: 680; line-height: 1.42; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.025em; }
+h2 { font-size: 1.42rem; margin-bottom: .85rem; }
+h3, dt { font-size: 1.08rem; margin-top: 1.3rem; margin-bottom: .35rem; }
+p + p, p + ul, p + ol, ul + p, ol + p { margin-top: .85rem; }
+section { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.9rem; }
+.lede { margin-top: .75rem; color: var(--secondary); font-size: 1.12rem; }
+.meta, footer { color: var(--secondary); font-size: .92rem; }
+.meta { margin-top: .45rem; }
+ul, ol { padding-inline-start: 1.5em; }
+li + li { margin-top: .65rem; }
+li::marker { color: var(--accent); font-weight: 650; }
+.note {
+  border-inline-start: .25rem solid var(--orange);
+  background: var(--tint);
+  margin-top: 1.25rem;
+  padding: .85rem 1rem;
+}
+.email { font-weight: 650; }
+footer { padding-block: 1.3rem 2.2rem; border-top: 1px solid var(--rule); }
+@media (max-width: 48rem) {
+  main { display: flex; flex-direction: column; gap: 1.5rem; }
+  aside nav { display: flex; position: static; gap: .25rem 1.25rem; flex-wrap: wrap; }
+  aside strong { display: none; }
+  aside a { padding-block: .12rem; text-decoration: underline; }
+  header, main, footer { width: calc(100% - 2.5rem); }
+  header nav { gap: 1rem; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1a19;
+    --ink: #f7f5f1;
+    --secondary: #c6c5bf;
+    --rule: #46433f;
+    --accent: #ffae80;
+    --tint: #35271d;
+  }
+}
+@page { margin: 18mm 19mm; }
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: white;
+    --ink: black;
+    --secondary: #333;
+    --rule: #aaa;
+    --accent: #682500;
+    --tint: white;
+    --orange: #9b4115;
+  }
+  body { font-size: 10.5pt; line-height: 1.6; }
+  header, main, article { display: block; width: 100%; max-width: none; }
+  header { padding-block: 0 6pt; }
+  header nav, aside, footer { display: none; }
+  main { padding-block: 14pt 0; }
+  h1 { font-size: 21pt; }
+  h2 { font-size: 14pt; margin-bottom: 5pt; }
+  h3, dt, .lede { font-size: 11pt; margin-top: 8pt; }
+  section { margin-top: 12pt; padding-top: 10pt; }
+  h1, h2, h3, dt { break-after: avoid; }
+  p, li, dd, .note { orphans: 2; widows: 2; }
+  .note { padding-block: 3pt; margin-top: 7pt; }
+  li + li { margin-top: 5pt; }
+}
